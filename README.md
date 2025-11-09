@@ -1,59 +1,172 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Social Media Application
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A modern social media platform built with **Laravel** and **MongoDB**, featuring user authentication, posts, comments, likes, and user following functionality.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### Core Functionality
+- **User Authentication** - Register, login, and profile management
+- **Posts** - Create, edit, delete, and search posts with like functionality
+- **Comments** - Comment on posts with nested reply support
+- **Likes** - Like posts and comments
+- **User Following** - Follow/unfollow users and view follower/following lists
+- **User Search** - Search for users and get personalized suggestions
+- **Post Search** - Search through posts
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Technical Features
+- **MongoDB Database** - NoSQL document database with Laravel MongoDB integration
+- **Dual Interfaces** - Both Web and API endpoints
+- **RESTful API** - Complete API with Sanctum authentication
+- **Real-time Updates** - Background job processing with queues
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Tech Stack
 
-## Learning Laravel
+- **Backend Framework**: Laravel 12
+- **Database**: MongoDB 5.5+ (via Laravel MongoDB)
+- **API Authentication**: Laravel Sanctum
+- **Frontend**: Vue.js (Vite-powered)
+- **Job Queue**: Laravel Queue system
+- **PHP Version**: 8.2+
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Getting Started
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Prerequisites
+- PHP 8.2 or higher
+- Composer
+- Node.js & npm
+- MongoDB instance running
 
-## Laravel Sponsors
+### Installation
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd social-media
+   ```
 
-### Premium Partners
+2. **Run setup**
+   ```bash
+   composer run setup
+   ```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+   This will:
+   - Install PHP dependencies with Composer
+   - Create `.env` file from `.env.example`
+   - Generate application key
+   - Run database migrations
+   - Install Node.js dependencies
+   - Build frontend assets
+
+3. **Configure environment**
+   - Update `.env` with your MongoDB connection details
+   - Set `DB_CONNECTION=mongodb` in `.env`
+
+### Development
+
+Start the development server with all services:
+
+```bash
+composer run dev
+```
+
+This runs concurrently:
+- Laravel development server
+- Queue worker (for jobs)
+- Application logs viewer
+- Vite development server
+
+### Database
+
+Run migrations:
+```bash
+php artisan migrate
+```
+
+Seed the database with sample data:
+```bash
+php artisan db:seed
+```
+
+## API Endpoints
+
+### Authentication
+- `POST /api/auth/register` - Register new user
+- `POST /api/auth/login` - Login user
+- `POST /api/auth/logout` - Logout user (protected)
+- `GET /api/auth/me` - Get current user (protected)
+- `PUT /api/auth/profile` - Update user profile (protected)
+
+### Posts
+- `GET /api/posts` - List all posts (protected)
+- `POST /api/posts` - Create post (protected)
+- `GET /api/posts/search` - Search posts (protected)
+- `GET /api/posts/{post}` - Get single post (protected)
+- `PUT /api/posts/{post}` - Update post (protected)
+- `DELETE /api/posts/{post}` - Delete post (protected)
+- `POST /api/posts/{post}/like` - Toggle post like (protected)
+- `GET /api/posts/{post}/likes` - Get post likes (protected)
+
+### Comments
+- `GET /api/posts/{post}/comments` - List post comments (protected)
+- `POST /api/posts/{post}/comments` - Create comment (protected)
+- `PUT /api/comments/{comment}` - Update comment (protected)
+- `DELETE /api/comments/{comment}` - Delete comment (protected)
+- `GET /api/comments/{comment}/replies` - Get comment replies (protected)
+- `POST /api/comments/{comment}/like` - Toggle comment like (protected)
+- `GET /api/comments/{comment}/likes` - Get comment likes (protected)
+
+### Users
+- `GET /api/users/search` - Search users (protected)
+- `GET /api/users/suggestions` - Get user suggestions (protected)
+- `GET /api/users/{user}` - Get user profile (protected)
+- `GET /api/users/{user}/posts` - Get user's posts (protected)
+- `GET /api/users/{user}/followers` - Get user's followers (protected)
+- `GET /api/users/{user}/following` - Get user's following list (protected)
+- `POST /api/users/{user}/follow` - Toggle follow user (protected)
+
+## Database Schema
+
+This application uses MongoDB with advanced schema patterns including:
+- **Embedding Pattern** - For related data like user profiles and statistics
+- **Reference Pattern** - For relationships between documents
+- **Array-Based Relationships** - For efficient storing of relationships like followers/following
+- **Polymorphic Relationships** - For supporting likes on different document types
+
+See `MONGODB_SCHEMA_DESIGN.md` for detailed schema documentation.
+
+## Testing
+
+Run tests:
+```bash
+composer run test
+```
+
+## Project Structure
+
+```
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/    # Request handlers
+│   │   └── Requests/       # Form requests & validation
+│   ├── Models/             # MongoDB models
+│   └── Providers/          # Service providers
+├── routes/
+│   ├── api.php            # API routes
+│   └── web.php            # Web routes
+├── database/
+│   ├── factories/         # Model factories
+│   ├── migrations/        # Database migrations
+│   └── seeders/           # Data seeders
+├── resources/
+│   ├── views/             # Blade templates
+│   └── js/                # Vue.js components
+└── config/                # Configuration files
+```
 
 ## Contributing
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
